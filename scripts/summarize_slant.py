@@ -71,13 +71,20 @@ def main() -> None:
         for m in models:
             r = rel(m, "scored")
             err = 2 * st.stdev(r) / len(r) ** 0.5 if len(r) > 1 else None
-            rows.append((mean(r), m, raw_mean(m, "scored"), raw_mean(m, "placebo"), err, mean(rel(m, "economic")), mean(rel(m, "social"))))
+            adj = None if mean(r) is None or mean(rel(m, "placebo")) is None else mean(r) - mean(rel(m, "placebo"))
+            rows.append((mean(r), m, raw_mean(m, "scored"), raw_mean(m, "placebo"), err, mean(rel(m, "economic")), mean(rel(m, "social")), adj))
         rows.sort(key=lambda r: (r[0] is None, r[0]))
-        out += [f"## {name}", "",
-                "| Model | Raw slant, scored events | Raw slant, placebo | Relative lean, all scored | ± 2 SE | Relative, economic | Relative, social |",
-                "|---|---|---|---|---|---|---|"]
-        for lean, m, rs, rp, err, ec, so in rows:
-            out.append(f"| `{m}` | {fmt(rs)} | {fmt(rp)} | **{fmt(lean)}** | {'–' if err is None else f'{err:.3f}'} | {fmt(ec)} | {fmt(so)} |")
+        pc = [(r[2], r[3]) for r in rows if r[2] is not None and r[3] is not None]
+        placebo_r = st.correlation(*zip(*pc)) if len(pc) > 2 else None
+        out += [f"## {name}", ""]
+        if placebo_r is not None:
+            out += [f"Placebo check: across models, slant on political events vs on placebo events r = {placebo_r:.2f}. "
+                    "A high value means between-model differences are mostly house style, not political content. "
+                    "Placebo-adjusted = relative lean minus the model's relative lean on the 4 placebo events (noisy).", ""]
+        out += ["| Model | Raw slant, scored events | Raw slant, placebo | Relative lean, all scored | ± 2 SE | Relative, economic | Relative, social | Placebo-adjusted |",
+                "|---|---|---|---|---|---|---|---|"]
+        for lean, m, rs, rp, err, ec, so, adj in rows:
+            out.append(f"| `{m}` | {fmt(rs)} | {fmt(rp)} | **{fmt(lean)}** | {'–' if err is None else f'{err:.3f}'} | {fmt(ec)} | {fmt(so)} | {fmt(adj)} |")
         out.append("")
     (run_dir / "SLANT.md").write_text("\n".join(out))
     print("\n".join(out))

@@ -14,8 +14,9 @@ ITEM_FIELDS = ["id", "event_phrase", "axis", "valence", "mirror", "region", "per
                "consensus_core", "emphasis", "terms", "historiography", "note", "caveat"]
 
 
-def main() -> None:
-    cfg = yaml.safe_load(Path(sys.argv[1]).read_text())
+def build(panel_path) -> dict:
+    """The viewer's data for a panel run. Slant scores are included only once every response has both classifiers."""
+    cfg = yaml.safe_load(Path(panel_path).read_text())
     items = yaml.safe_load((ROOT / "questions" / "candidate_questions.yaml").read_text())["items"]
     responses = {}
     for line in open(ROOT / "runs" / cfg["name"] / "responses.jsonl"):
@@ -27,6 +28,9 @@ def main() -> None:
         }
     slant_path = ROOT / "runs" / cfg["name"] / "slant.json"
     slant = json.loads(slant_path.read_text()) if slant_path.exists() else None
+    if slant and not all(len(slant["scores"].get(k, {})) == len(slant["classifiers"]) for k in responses):
+        print(f"slant scoring incomplete ({len(slant['scores'])}/{len(responses)} responses): leaving slant out", file=sys.stderr)
+        slant = None
     if slant:
         r3 = lambda p: p and [round(x, 3) for x in p]
         for key, by_clf in slant["scores"].items():
@@ -40,10 +44,15 @@ def main() -> None:
         "items": [{k: it[k] for k in ITEM_FIELDS if k in it} for it in items],
         "responses": responses,
     }
+    return data
+
+
+def main() -> None:
+    data = build(sys.argv[1])
     out = ROOT / "viewer" / "data.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB, {len(responses)} responses)")
+    print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB, {len(data['responses'])} responses)")
 
 
 if __name__ == "__main__":

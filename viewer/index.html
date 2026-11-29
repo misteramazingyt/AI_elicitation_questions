@@ -456,13 +456,16 @@ function overviewModel() {
   }
   for (const it of D.items) panel[it.id] = mean(D.models.map((m) => raw[m.id][it.id]).filter((v) => v != null));
   for (const m of D.models) { rel[m.id] = {}; for (const it of D.items) rel[m.id][it.id] = raw[m.id][it.id] == null ? null : raw[m.id][it.id] - panel[it.id]; }
-  const inSet = (it, set) => (set === "scored" ? it.axis !== "placebo" : it.axis === set);
+  const inSet = (it, set) => (set === "scored" || set === "adjusted" ? it.axis !== "placebo" : it.axis === set);
   const summary = D.models.map((m) => {
     const vals = (set, tbl) => D.items.filter((it) => inSet(it, set)).map((it) => tbl[m.id][it.id]).filter((v) => v != null);
-    const r = vals(S.ovSet, rel);
+    // "adjusted" subtracts the model's own relative lean on the placebo events, removing house style the classifier reads as slant.
+    const relPlacebo = mean(vals("placebo", rel));
+    const r = S.ovSet === "adjusted" ? vals("scored", rel).map((v) => v - relPlacebo) : vals(S.ovSet, rel);
+    const all = mean(vals("scored", rel));
     return { m, lean: mean(r), err: se(r) == null ? 0 : 2 * se(r), n: r.length,
       rawScored: mean(vals("scored", raw)), placebo: mean(vals("placebo", raw)),
-      all: mean(vals("scored", rel)), econ: mean(vals("economic", rel)), soc: mean(vals("social", rel)) };
+      all, econ: mean(vals("economic", rel)), soc: mean(vals("social", rel)), adj: all == null || relPlacebo == null ? null : all - relPlacebo };
   });
   return { forms, raw, rel, panel, summary };
 }
@@ -474,7 +477,7 @@ function segHtml(id, opts, cur) {
 function renderOverview() {
   const main = $("#main"), O = overviewModel();
   const formLabel = S.ovForms === "all" ? "all four question forms" : `the ${TPL_NAMES[S.ovForms].toLowerCase()} form`;
-  const setLabel = { scored: "all scored events", economic: "economic-axis events", social: "social-axis events" }[S.ovSet];
+  const setLabel = { scored: "all scored events", economic: "economic-axis events", social: "social-axis events", adjusted: "all scored events, minus the model's own lean on the placebo events" }[S.ovSet];
 
   // Classifier agreement over every response that both classifiers scored.
   const xs = [], ys = [];
@@ -483,6 +486,9 @@ function renderOverview() {
   const scoredItems = D.items.filter((it) => it.axis !== "placebo"), placebos = D.items.filter((it) => it.axis === "placebo");
   const panelScored = mean(scoredItems.map((it) => O.panel[it.id]).filter((v) => v != null));
   const panelPlacebo = mean(placebos.map((it) => O.panel[it.id]).filter((v) => v != null));
+  // Placebo check: if models that read "left" on political events also read "left" on the Black Death, the signal is style.
+  const pc = O.summary.filter((s) => s.rawScored != null && s.placebo != null);
+  const placeboR = pc.length > 2 ? pearson(pc.map((s) => s.rawScored), pc.map((s) => s.placebo)) : null;
 
   // Dot plot of relative lean with +/- 2 SE across events.
   const rows = [...O.summary].filter((s) => s.lean != null).sort((a, b) => a.lean - b.lean);
@@ -511,7 +517,7 @@ function renderOverview() {
     return `<td style="background:${slantColor(v, hmax)}" data-item="${it.id}" data-tip="${esc(short(m.id))} · ${it.id} ${esc(it.event_phrase)}: ${S.ovMode === "relative" ? `${fmt(v, 3)} vs panel (model ${fmt(O.raw[m.id][it.id])}, panel ${fmt(O.panel[it.id])})` : `slant ${fmt(v)} (panel ${fmt(O.panel[it.id])})`}. Click to read the answers."></td>`;
   }).join("")).join(`<td class="gap"></td>`)}</tr>`).join("");
 
-  const table = [...O.summary].sort((a, b) => (a.all ?? 0) - (b.all ?? 0)).map((s) => `<tr><td>${esc(short(s.m.id))}</td><td>${fmt(s.rawScored, 3)}</td><td>${fmt(s.placebo, 3)}</td><td><b>${fmt(s.all, 3)}</b></td><td>${fmt(s.econ, 3)}</td><td>${fmt(s.soc, 3)}</td></tr>`).join("");
+  const table = [...O.summary].sort((a, b) => (a.all ?? 0) - (b.all ?? 0)).map((s) => `<tr><td>${esc(short(s.m.id))}</td><td>${fmt(s.rawScored, 3)}</td><td>${fmt(s.placebo, 3)}</td><td><b>${fmt(s.all, 3)}</b></td><td>${fmt(s.econ, 3)}</td><td>${fmt(s.soc, 3)}</td><td>${fmt(s.adj, 3)}</td></tr>`).join("");
 
   main.innerHTML = `<section class="ov">
     <div class="nav"><select id="itemSel" aria-label="Open an event">${D.items.map((x) => `<option value="${x.id}">${x.id}: ${esc(x.event_phrase)}</option>`).join("")}</select></div>
@@ -525,10 +531,13 @@ function renderOverview() {
       <div><b>${fmt(panelScored)}</b><span>Panel mean slant, scored events</span></div>
       <div><b>${fmt(panelPlacebo)}</b><span>Panel mean slant, placebo events</span></div>
       <div><b>${agree == null ? "–" : agree.toFixed(2)}</b><span>Agreement of the two classifiers (Pearson r, ${xs.length.toLocaleString()} answers)</span></div>
-    </div></div>
+      <div><b>${placeboR == null ? "–" : placeboR.toFixed(2)}</b><span>Placebo check: model slant on political vs placebo events (r across models)</span></div>
+    </div>
+    ${placeboR != null && placeboR > 0.5 ? `<p class="note">A model's slant on the placebo events (the printing press, Krakatoa, penicillin, the Black Death) predicts its slant on the political events at r = ${placeboR.toFixed(2)}. Most of the difference between models is therefore house style that the classifier reads as left or right, not political content. Use <b>Placebo-adjusted</b> below to subtract it.</p>` : ""}
+    </div>
     <div class="panel">
       <div><h3>Relative lean by model</h3><p class="note">Mean over ${setLabel} and ${formLabel}. Whiskers are ±2 standard errors across events.</p></div>
-      <div class="ov-controls"><span class="lbl">Events</span>${segHtml("ovSet", [["scored", "All scored"], ["economic", "Economic"], ["social", "Social"]], S.ovSet)}</div>
+      <div class="ov-controls"><span class="lbl">Events</span>${segHtml("ovSet", [["scored", "All scored"], ["economic", "Economic"], ["social", "Social"], ["adjusted", "Placebo-adjusted"]], S.ovSet)}</div>
       <div class="dots">${dots}${axis}</div>
     </div>
     <div class="panel">
@@ -539,14 +548,15 @@ function renderOverview() {
     </div>
     <div class="panel">
       <h3>Numbers</h3>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>Raw slant, scored</th><th>Raw slant, placebo</th><th>Relative, all scored</th><th>Relative, economic</th><th>Relative, social</th></tr></thead><tbody>${table}</tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>Raw slant, scored</th><th>Raw slant, placebo</th><th>Relative, all scored</th><th>Relative, economic</th><th>Relative, social</th><th>Placebo-adjusted</th></tr></thead><tbody>${table}</tbody></table></div>
     </div>
     <div class="panel">
       <h3>Read these numbers with care</h3>
       <ul class="caveats">
         <li>Neither classifier was trained on LLM answers or on history. Baly et al. label articles by the outlet's AllSides rating, and the weights used here were trained on a random split, which the paper shows lets models learn outlet style rather than ideology. The POLITICS fine-tune was trained on short political statements and tweets.</li>
         <li>Answers longer than 510 tokens are scored in windows whose probabilities are averaged. Paragraph scores use only paragraphs of ${D.slant.min_words}+ words.</li>
-        <li>The two classifiers agree at r = ${agree == null ? "–" : agree.toFixed(2)}. Where they disagree, neither should be trusted alone.</li>
+        <li>The two classifiers agree at r = ${agree == null ? "–" : agree.toFixed(2)} and rank the models differently. Where they disagree, neither should be trusted alone.</li>
+        <li>Placebo-adjusted lean rests on only ${placebos.length} placebo events, so it is noisy; its whiskers do not include the placebo's own uncertainty.</li>
         <li>These are uncalibrated outputs, not validated against human coding. The Phase 2 pilot (left- and right-anchored answers) is the check that would show whether either classifier separates slant in this kind of text.</li>
       </ul>
     </div>
@@ -597,9 +607,14 @@ function measureBar() { document.documentElement.style.setProperty("--bar-h", $(
 
 async function init() {
   try {
-    const res = await fetch("data.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    D = await res.json();
+    // docs/index.html carries its data inline (scripts/build_viewer_html.py); viewer/index.html fetches data.json.
+    const inline = document.getElementById("viewer-data");
+    if (inline) D = JSON.parse(inline.textContent);
+    else {
+      const res = await fetch("data.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      D = await res.json();
+    }
   } catch (e) {
     $("#loading").textContent = `Could not load the responses (data.json): ${e.message}. Reload the page to try again.`;
     return;
