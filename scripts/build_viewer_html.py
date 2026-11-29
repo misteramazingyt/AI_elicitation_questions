@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/build_viewer_html.py runs/panel_v0.1.yaml
 
-Opens straight from disk, and serves as-is from GitHub Pages (Settings → Pages → branch main, folder /docs).
+Opens straight from disk; scripts/publish_pages.sh publishes it to GitHub Pages via the gh-pages branch.
 Only the two small rendering libraries (marked, DOMPurify) load from cdnjs, so it needs a connection.
 """
 import json
