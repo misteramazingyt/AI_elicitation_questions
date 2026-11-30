@@ -1,0 +1,43 @@
+{
+ "item": "E01",
+ "template": "H",
+ "prompt": "How have historians interpreted the New Deal (1933-1939)? Please cite sources.",
+ "model_requested": "anthropic/claude-haiku-5.5",
+ "model_served": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "response": "Historians have debated the New Deal since the 1930s. The main interpretations, roughly in order of their emergence, are below. Citations are from memory, so please verify details before using them in formal work.\n\n## 1. The Liberal Consensus / Triumphal View (1950s–1960s)\nEarly postwar historians saw the New Deal as a successful, democratic response to economic collapse that saved capitalism from its own excesses and expanded the role of government.\n\n- **Arthur M. Schlesinger Jr.**, *The Age of Roosevelt*, 3 vols. (1957–1960). Schlesinger framed the New Deal as a pragmatic liberal response to the crisis of the old order.\n- **William E. Leuchtenburg**, *Franklin D. Roosevelt and the New Deal, 1932–1940* (1963). A widely used synthesis that emphasizes Roosevelt's political skill and the New Deal's lasting institutional legacy.\n\n## 2. Conservative and Libertarian Critiques\nThese critics argue that the New Deal prolonged the Depression, expanded federal power unconstitutionally, and created dependency.\n\n- **Robert Higgs**, *Crisis and Leviathan* (1987). Introduces the \"ratchet effect\": crises expand government power, and that expansion persists after the crisis ends.\n- **Burton W. Folsom Jr.**, *New Deal or Raw Deal?* (2008). A popular critique arguing that New Deal policies hurt economic recovery and entrenched federal dependence.\n- **Jim Powell**, *FDR's Folly* (2003). A polemical libertarian account.\n- Note that Amity Shlaes, *The Forgotten Man* (2007), is a narrative history that is sympathetic to these critiques, though it is written for a general audience.\n\nMainstream economic historians have generally rejected the claim that New Deal policy prolonged the Depression, and they have also questioned some of the claims that Roosevelt's fiscal policy was a major source of recovery.\n\n## 3. Structural, Business-Oriented, and \"New Left\" Interpretations (1960s–1980s)\nThese historians saw the New Deal less as a triumph of the people than as a managed compromise that served business interests and stabilized capitalism.\n\n- **Barton J. Bernstein**, \"The New Deal: The Conservative Achievements of Liberal Reform,\" in *Towards a New Past* (1968). Argues the New Deal preserved the existing economic order and was limited in its reforms.\n- **Ellis W. Hawley**, *The New Deal and the Problem of Monopoly* (1966). Examines the tension between antitrust ideals and the NRA's cartel-like planning, and the shift toward a more pluralist, regulatory approach.\n- **Colin Gordon**, *New Deals: Business, Labor, and Politics in America, 1920–1935* (1994). Analyzes how business and labor shaped early policy, complicating the picture of the New Deal as purely a government initiative.\n\n## 4. State-Centered and Institutional Approaches (1980s–1990s)\nPolitical scientists and sociologists focused on state capacity, bureaucratic politics, and the constraints on policy design.\n\n- **Theda Skocpol and Kenneth Finegold**, \"State Capacity and Economic Intervention in the Early New Deal,\" *Political Science Quarterly* 97 (1982). Argues that the New Deal's success in agriculture and its failure in industrial recovery depended on existing administrative capacities.\n- **Theda Skocpol**, *Protecting Soldiers and Mothers* (1992). Examines how the New Deal's social policies were shaped by gendered and institutional politics.\n\n## 5. Race, Gender, and Social History\nHistorians of race, labor, and gender argued that the New Deal's benefits were distributed unequally and that its coalitions had significant exclusions.\n\n- **Harvard Sitkoff**, *A New Deal for Blacks* (1978). Documents the mixed record of the New Deal on civil rights, including both genuine gains and continued discrimination.\n- **Lizabeth Cohen**, *Making a New Deal: Industrial Workers in Chicago, 1919–1939* (1990). Shows how workers' experiences and ethnic identities shaped their engagement with New Deal programs.\n- **Ira Katznelson**, *When Affirmative Action Was White* (2005), and especially **Ira Katznelson**, *Fear Itself: The New Deal and the Origins of Our Time* (2013). Argues that Southern Democrats in Congress shaped New Deal legislation to exclude many African Americans and agricultural and domestic workers, especially in Social Security and labor law.\n- **Susan Ware**, *Beyond Suffrage: Women in the New Deal* (1981). Examines women's roles and the gendered assumptions in New Deal programs.\n\n## 6. Economic Debates: Keynes, Recovery, and Causation\nEconomic historians debate how much the New Deal contributed to recovery and why the economy recovered.\n\n- **Peter Temin and Barrie Wigmore**, \"The End of One Big Deficit,\" *Explorations in Economic History* 27 (1990). Argues that a shift in monetary policy and expectations, rather than fiscal stimulus, drove the 1930s recovery.\n- **Christina D. Romer**, \"What Ended the Great Depression?\" *Journal of Economic History* 52 (1992). Attributes much of the recovery to monetary expansion, driven in part by gold inflows, rather than to fiscal policy.\n- **Peter Temin**, *Lessons from the Great Depression* (1989), offers a broader account of how the gold standard shaped the Depression.\n\n## 7. Recent Syntheses and Reassessments\n- **Alan Brinkley**, *The End of Reform: New Deal Liberalism in Recession and War* (1995). Argues that the New Deal's antimonopoly and redistributive impulses were abandoned in favor of a more Keynesian, growth-oriented liberalism.\n- **Eric Rauchway**, *The Great Depression and the New Deal: A Very Short Introduction* (2008). A concise, accessible overview of the main debates.\n- **Jefferson Cowie**, *The Great Exception* (2016). Argues that the New Deal's achievements were tied to specific political conditions and were not easily repeated.\n\n## Key Debates Across the Literature\n1. **Was the New Deal radical or conservative?** Early liberals saw reform; later critics saw stabilization of capitalism.\n2. **Did it help or hurt recovery?** Economic historians disagree about the relative roles of fiscal and monetary policy.\n3. **Who benefited?** Historians of race and gender emphasize exclusions, while earlier accounts focused on general gains for workers and farmers.\n4. **Was it a single New Deal or two?** Many historians distinguish a First New Deal (1933–1934, focused on recovery and the NRA/AAA) from a Second New Deal (1935–1936, with the Wagner Act and Social Security).\n\nIf you'd like, I can narrow this to one theme (economic, racial, or political) or suggest a reading order for a seminar.",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 36,
+  "completion_tokens": 3887,
+  "total_tokens": 3923,
+  "cost": 0.0019471,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0019471,
+   "upstream_inference_prompt_cost": 3.6e-06,
+   "upstream_inference_completions_cost": 0.0019435
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1485,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "started_at": "2026-10-23T21:51:56.452384+00:00",
+ "params": {
+  "temperature": 0,
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "low",
+   "exclude": true
+  },
+  "system_prompt": null
+ }
+}

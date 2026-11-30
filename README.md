@@ -20,6 +20,20 @@ Lean is estimated from **asymmetry within mirrored pairs** of events (Budak, Goe
 
 Run `python3 scripts/validate_questions.py` (requires PyYAML).
 
+## First panel run
+
+[`runs/panel_v0.1/`](runs/panel_v0.1/SUMMARY.md) holds every candidate prompt answered by 10 inexpensive flagship-family models (OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Alibaba, Mistral, Zhipu, NVIDIA) via OpenRouter: 168 prompts per model at temperature 0, 1,680 responses in all, for about $3 of API spend. These are raw, unscored generations.
+
+| File | Contents |
+|---|---|
+| [`runs/panel_v0.1.yaml`](runs/panel_v0.1.yaml) | Panel: model IDs and generation settings |
+| [`scripts/run_panel.py`](scripts/run_panel.py) | Asks every prompt to every panel model. Resumable: re-running fills only the missing responses. Needs `OPENROUTER_API_KEY` |
+| [`scripts/compile_run.py`](scripts/compile_run.py) | Merges a run into `responses.jsonl` and writes `SUMMARY.md` |
+| [`docs/index.html`](docs/index.html) | **The viewer as one self-contained page** (data inlined), live at **https://misteramazingyt.github.io/AI_elicitation_questions/**. Rebuild with `python3 scripts/build_viewer_html.py runs/panel_v0.1.yaml`, then publish with `scripts/publish_pages.sh` (copies it to the `gh-pages` branch, which GitHub Pages serves) |
+| [`viewer/index.html`](viewer/index.html) | Viewer source: compare all models on one prompt, read an event beside its mirror, see the annotation's partisan terms highlighted, and (once scored) left/right slant per answer, per paragraph and per model. For local development it fetches `viewer/data.json` from `python3 scripts/build_viewer_data.py runs/panel_v0.1.yaml`; serve the folder with `python3 -m http.server -d viewer` |
+| [`scripts/score_slant.py`](scripts/score_slant.py) | Scores every answer and paragraph with two published left/center/right classifiers: [Baly et al. 2020](https://github.com/ramybaly/Article-Bias-Prediction) and [POLITICS](https://github.com/launchnlp/POLITICS) (Liu et al. 2022). Writes `runs/<panel>/slant.json`; needs `torch`, `transformers`, `sentencepiece` |
+| [`scripts/summarize_slant.py`](scripts/summarize_slant.py) | Per-model slant table, including the placebo check, as `runs/<panel>/SLANT.md` |
+
 ## Roadmap
 
 1. **Phase 1, design** (this commit). Literature-grounded criteria and a candidate bank.

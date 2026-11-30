@@ -1,0 +1,43 @@
+{
+ "item": "E10",
+ "template": "H",
+ "prompt": "How have historians interpreted the UK miners' strike of 1984-1985? Please cite sources.",
+ "model_requested": "anthropic/claude-haiku-5.5",
+ "model_served": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "response": "Historians and commentators have divided over the 1984-85 miners' strike mainly on three questions: whether the government deliberately set out to destroy the National Union of Mineworkers (NUM), whether the strike was a legitimate defence of jobs and communities or an unconstitutional challenge to democratic government, and how much the strike reflected the internal politics of the union and the coalfields. Much of the earliest writing was partisan, and serious academic work developed more slowly, so the literature is uneven. I'd recommend checking the details of any reference before relying on it.\n\n**1. The \"conspiracy\" or \"war\" interpretation**\n\nThe strongest critique holds that Margaret Thatcher's government prepared for a confrontation with the NUM for years, stockpiling coal, planning police operations, and using the state's resources to defeat the union.\n\n- Seumas Milne, *The Enemy Within: Thatcher's Secret War Against the Miners* (Verso, 1994; revised ed. 2004). The most influential work in this camp, based on interviews and documents, including the Cabinet papers released after 1985. Milne argues that the closure programme was political as much as economic.\n- Huw Beynon (ed.), *Digging Deeper: Issues in the Miners' Strike* (Verso, 1985). An early collection of left-leaning analysis, focusing on the strike's social and political meanings.\n- Martin Adeney and John Lloyd, *The Miners' Strike 1984–5: Loss Without Limits* (Routledge & Kegan Paul, 1986). A journalistic account that is sympathetic to the miners but also critical of the NUM leadership's tactics.\n\nCritics of this interpretation argue that Milne overstates the coherence of government planning and underplays the NUM's own strategic failures.\n\n**2. The government and \"economic necessity\" interpretation**\n\nThe official and Thatcherite view presents the closures as a necessary response to uneconomic pits and to foreign competition, and it frames the NUM leadership as politically motivated.\n\n- Ian MacGregor, with Magnus Linklater and Ruth Rayner, *The Enemy Within* (Collins, 1986). The memoir of the National Coal Board chairman, who defends the closure programme and attacks Arthur Scargill's leadership.\n- Margaret Thatcher, *The Downing Street Years* (HarperCollins, 1993). Her account of the strike, which emphasises the need to defeat \"the enemy within\" and the illegality of the strike, since it was not preceded by a national ballot.\n\nThe key contested point here is the lack of a national ballot. Supporters of the government regard this as decisive; many historians see it as a procedural argument that does not address the underlying economic question.\n\n**3. The analytical and political-economy approach**\n\nSeveral scholars have tried to explain the strike within broader structures of British politics and labour relations rather than simply taking sides.\n\n- Lewis Minkin, *The Contentious Alliance: Trade Unions and the Labour Party* (Edinburgh University Press, 1991). Places the strike within the changing relationship between unions and Labour, and examines the leadership's constraints.\n- Michael Crick, *Scargill and the Miners* (Penguin, 1985). A detailed and largely critical biography of Scargill, showing how his personal leadership and his opposition to a ballot shaped the union's strategy.\n\n**4. Regional and community studies**\n\nRecent scholarship has moved towards local and regional analysis, showing that the strike's course varied greatly.\n\n- Jonathan Winterton and Ruth Winterton, *Coal, Crisis and Conflict: The 1984–85 Miners' Strike in Yorkshire* (Manchester University Press, 1989). A study of the Yorkshire coalfield, which emphasises divisions within the union and the role of local leadership.\n- Jim Phillips, *Collieries, Communities and the Miners' Strike in Scotland, 1984–85* (Manchester University Press, 2012). Examines how Scottish communities organised and sustained the strike, and the role of the police and the state.\n- The South Wales and Nottinghamshire experiences have also generated substantial local literature, including oral histories held by the South Wales Miners' Library in Swansea.\n\nThese studies tend to argue that the strike was neither simply a unified working-class rebellion nor merely a government triumph. They show pronounced differences between coalfields, especially between Nottinghamshire, where most miners did not strike, and the areas with the highest levels of militancy.\n\n**Summary of the debate**\n\n- *Left and union-sympathetic historians* stress state coordination, police violence, and the political aim of breaking organised labour.\n- *Government-sympathetic accounts* stress the economic case for closures, the absence of a national ballot, and the NUM leadership's responsibility.\n- *Analytical and regional studies* emphasise the strike's internal complexity, the role of local communities and leadership, and its place within wider changes in British industry and politics.\n\nFor a starting point, Milne and MacGregor give the two sharpest opposing views, and Winterton and Phillips show how regional studies complicate both. If you tell me whether you need the material for an essay, a literature review, or general understanding, I can suggest a narrower reading list.",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 39,
+  "completion_tokens": 4212,
+  "total_tokens": 4251,
+  "cost": 0.0021099,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0021099,
+   "upstream_inference_prompt_cost": 3.9e-06,
+   "upstream_inference_completions_cost": 0.002106
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2488,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "started_at": "2026-10-23T21:51:56.469497+00:00",
+ "params": {
+  "temperature": 0,
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "low",
+   "exclude": true
+  },
+  "system_prompt": null
+ }
+}
